@@ -6,8 +6,8 @@
 <title>FacchiNelli - Energia Casa</title>
 <script>
 // ── COSTANTE VERSIONE PROGRAMMA ──
-const APP_VERSION_DATE = '27/11/2026'; // aggiornare quando il programma è pronto per l'uso
-const APP_VERSION = '1.0.8';
+const APP_VERSION_DATE = '01/12/2026'; // aggiornare quando il programma è pronto per l'uso
+const APP_VERSION = '1.0.9';
 const LS_DISCLAIMER_KEY = 'energiaCasaDisclaimer';
 </script>
 <style>
@@ -2579,7 +2579,6 @@ function importData(e){
       const d=JSON.parse(ev.target.result);
       // Nuovo formato multi-profilo
       if(d.profili && d.profiloAttivo){
-        if(!confirm('Importare tutti i profili? I dati attuali saranno sostituiti.')) return;
         _profili = d.profili;
         _profiloAttivo = d.profiloAttivo || Object.keys(d.profili)[0];
         S = _profili[_profiloAttivo];
@@ -2589,6 +2588,9 @@ function importData(e){
         renderProfiloSelect();
         renderAll();
         vbLoad();
+        const nomi = Object.keys(d.profili).join(', ');
+        const nOp = (S.operatori||[]).length;
+        alert(`✅ Import completato.\nProfili caricati: ${nomi}\nProfilo attivo: ${_profiloAttivo}\nOperatori: ${nOp}`);
       }
       // Vecchio formato singolo (energiaCasa3 export)
       else if(d.luce && (d.luce.contratto !== undefined || d.luce.consumi !== undefined)){

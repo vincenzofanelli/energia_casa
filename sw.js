@@ -1,5 +1,5 @@
 // ── Service Worker — Energia Casa ──
-const CACHE_NAME = 'energia-casa-v1.0.8';
+const CACHE_NAME = 'energia-casa-v1.0.9';
 const FILES = [
   './',
   './index.html',
