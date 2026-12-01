@@ -7,7 +7,7 @@
 <script>
 // ── COSTANTE VERSIONE PROGRAMMA ──
 const APP_VERSION_DATE = '01/12/2026'; // aggiornare quando il programma è pronto per l'uso
-const APP_VERSION = '1.0.9';
+const APP_VERSION = '1.0.10';
 const LS_DISCLAIMER_KEY = 'energiaCasaDisclaimer';
 </script>
 <style>
@@ -2586,11 +2586,15 @@ function importData(e){
         // Ripristina VB se presente nell'export
         if(d.vb){ VB=d.vb; try{ localStorage.setItem(LS_VB_KEY,JSON.stringify(VB)); }catch(e){} }
         renderProfiloSelect();
+        renderOfferte._skipFlush = true; // evita che flushDomToState sovrascriva i dati importati
         renderAll();
+        renderOfferte._skipFlush = false;
         vbLoad();
         const nomi = Object.keys(d.profili).join(', ');
         const nOp = (S.operatori||[]).length;
-        alert(`✅ Import completato.\nProfili caricati: ${nomi}\nProfilo attivo: ${_profiloAttivo}\nOperatori: ${nOp}`);
+        const primoOp = S.operatori && S.operatori[0];
+        const primoPrezzo = primoOp ? `\nPrimo operatore: ${primoOp.nome} — luce ${(primoOp.righe.find(r=>r.tipo==='luce')||{}).prezzo||'?'} €/kWh` : '';
+        alert(`✅ Import completato.\nProfili caricati: ${nomi}\nProfilo attivo: ${_profiloAttivo}\nOperatori: ${nOp}${primoPrezzo}`);
       }
       // Vecchio formato singolo (energiaCasa3 export)
       else if(d.luce && (d.luce.contratto !== undefined || d.luce.consumi !== undefined)){
@@ -2602,7 +2606,9 @@ function importData(e){
         S = stato;
         saveProfili();
         renderProfiloSelect();
+        renderOfferte._skipFlush = true;
         renderAll();
+        renderOfferte._skipFlush = false;
       }
       // Vecchio formato singolo nuovo schema
       else if(d.imp && d.operatori && d.consumi){
@@ -2613,7 +2619,9 @@ function importData(e){
         S = d;
         saveProfili();
         renderProfiloSelect();
+        renderOfferte._skipFlush = true;
         renderAll();
+        renderOfferte._skipFlush = false;
       } else {
         alert('Formato non riconosciuto.');
       }
