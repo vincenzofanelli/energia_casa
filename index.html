@@ -7,7 +7,7 @@
 <script>
 // ── COSTANTE VERSIONE PROGRAMMA ──
 const APP_VERSION_DATE = '01/12/2026'; // aggiornare quando il programma è pronto per l'uso
-const APP_VERSION = '1.0.10';
+const APP_VERSION = '1.0.11';
 const LS_DISCLAIMER_KEY = 'energiaCasaDisclaimer';
 </script>
 <style>
@@ -2592,9 +2592,8 @@ function importData(e){
         vbLoad();
         const nomi = Object.keys(d.profili).join(', ');
         const nOp = (S.operatori||[]).length;
-        const primoOp = S.operatori && S.operatori[0];
-        const primoPrezzo = primoOp ? `\nPrimo operatore: ${primoOp.nome} — luce ${(primoOp.righe.find(r=>r.tipo==='luce')||{}).prezzo||'?'} €/kWh` : '';
-        alert(`✅ Import completato.\nProfili caricati: ${nomi}\nProfilo attivo: ${_profiloAttivo}\nOperatori: ${nOp}${primoPrezzo}`);
+        const prezzi = (S.operatori||[]).map(op=>`${op.nome}: L=${((op.righe||[]).find(r=>r.tipo==='luce')||{}).prezzo||'?'} G=${((op.righe||[]).find(r=>r.tipo==='gas')||{}).prezzo||'?'}`).join('\n');
+        alert(`✅ Import completato — v${APP_VERSION}\nProfili: ${nomi} | Profilo attivo: ${_profiloAttivo}\nOperatori (${nOp}):\n${prezzi}`);
       }
       // Vecchio formato singolo (energiaCasa3 export)
       else if(d.luce && (d.luce.contratto !== undefined || d.luce.consumi !== undefined)){
